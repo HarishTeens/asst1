@@ -1,4 +1,4 @@
-CXX=g++ -m64 -march=native
+CXX=clang++ -mcpu=native
 CXXFLAGS=-I../common -Iobjs/ -O3 -Wall
 
 
@@ -35,3 +35,9 @@ $(OBJDIR)/%.o: $(COMMONDIR)/%.cpp
 	$(CXX) $< $(CXXFLAGS) -c -o $@
 
 $(OBJDIR)/main.o: $(COMMONDIR)/CycleTimer.h
+
+.PHONY: data
+
+data: dirs $(OBJDIR)/gen_data.o $(OBJDIR)/kmeansThread.o $(OBJDIR)/utils.o
+	$(CXX) $(CXXFLAGS) -o $(OBJDIR)/gen_data $(filter %.o,$^) -lpthread
+	./$(OBJDIR)/gen_data
